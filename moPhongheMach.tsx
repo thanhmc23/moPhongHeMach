@@ -76,7 +76,7 @@ const VESSEL_DATA = {
     bgLight: 'bg-blue-50',
     borderLight: 'border-blue-200',
     textAccent: 'text-blue-600',
-    summary: 'Dẫn máu từ các cơ quan trở về tim với áp lực thấp, có van tĩnh mạch ngăn máu chảy ngược.',
+    summary: 'Dẫn máu từ các cơ quan trở về tim với áp lực thấp; các tĩnh mạch lớn ở chân có van cho máu đi theo 1 chiều về tim.',
     layers: [
       {
         id: 'connective',
@@ -91,7 +91,7 @@ const VESSEL_DATA = {
       {
         id: 'endothelium',
         name: 'Lớp biểu mô (trong cùng)',
-        desc: 'Lớp tế bào lót mặt trong, ở nhiều đoạn tĩnh mạch (nhất là chi dưới) gấp nếp tạo thành van tĩnh mạch.'
+        desc: 'Lớp tế bào lót mặt trong; ở các tĩnh mạch lớn ở chân gấp nếp tạo thành van tĩnh mạch.'
       },
       {
         id: 'valve',
@@ -108,22 +108,22 @@ const VESSEL_DATA = {
     bgLight: 'bg-violet-50',
     borderLight: 'border-violet-200',
     textAccent: 'text-violet-600',
-    summary: 'Nối tiểu động mạch với tiểu tĩnh mạch, là nơi diễn ra quá trình trao đổi chất trực tiếp giữa máu và tế bào.',
+    summary: 'Nối động mạch nhỏ nhất (tiểu động mạch) với tĩnh mạch nhỏ nhất (tiểu tĩnh mạch), là nơi thực hiện trao đổi chất giữa máu và tế bào cơ thể.',
     layers: [
       {
         id: 'endothelium',
         name: 'Thành 1 lớp tế bào biểu mô dẹt',
-        desc: 'Cực kỳ mỏng (chỉ dày bằng 1 lớp tế bào) giúp các phân tử khí O₂, CO₂ và chất dinh dưỡng dễ dàng khuếch tán qua.'
+        desc: 'Cực kỳ mỏng (chỉ gồm 1 lớp tế bào biểu mô dẹt) giúp các phân tử khí O₂, chất dinh dưỡng và sản phẩm bài tiết dễ dàng đi qua.'
       },
       {
         id: 'pores',
-        name: 'Các khe / lỗ nhỏ trên thành mạch',
-        desc: 'Cho phép nước, ion, glucose, axit amin và các sản phẩm bài tiết đi qua giữa huyết tương và dịch mô.'
+        name: 'Các lỗ nhỏ & số lượng lớn',
+        desc: 'Có các lỗ nhỏ cho phép chất đi qua giữa máu và dịch mô. Số lượng mao mạch rất lớn tạo diện tích trao đổi chất 500 – 700 m².'
       },
       {
         id: 'lumen',
-        name: 'Lòng mạch siêu nhỏ',
-        desc: 'Đường kính chỉ khoảng 5–10 µm, vừa đủ cho các tế bào hồng cầu xếp thành hàng một di chuyển chậm rãi để tối ưu hóa trao đổi khí.'
+        name: 'Kích thước siêu nhỏ',
+        desc: 'Đường kính 5 – 10 µm (tài liệu ảnh ghi 5 – 10 m), dài 0,4 – 0,2 mm, vừa đủ cho hồng cầu xếp hàng một di chuyển chậm để tối ưu trao đổi chất.'
       }
     ]
   }
@@ -1094,11 +1094,14 @@ function PressureVelocitySection() {
 
       {/* PHẦN B: VẬN TỐC MÁU & TỔNG TIẾT DIỆN */}
       <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-6">
-        <div className="border-b border-slate-100 pb-4">
+        <div className="border-b border-slate-100 pb-4 space-y-2">
           <span className="text-xs font-bold uppercase tracking-wider text-violet-600">
             Phần B • Vận tốc máu & Tổng tiết diện
           </span>
           <h2 className="text-xl font-bold text-slate-800">Mối quan hệ nghịch biến giữa Tổng tiết diện và Vận tốc máu</h2>
+          <p className="text-xs text-slate-600 leading-relaxed">
+            <strong>Khái niệm:</strong> Vận tốc máu là <strong>tốc độ máu chảy trong một giây</strong>. Vận tốc máu trong hệ mạch có thể thay đổi và biến động theo tổng tiết diện mạch máu: <strong>cao nhất ở động mạch</strong>, <strong>thấp nhất ở mao mạch</strong>, rồi <strong>tăng dần trở lại ở tĩnh mạch</strong>.
+          </p>
         </div>
 
         {/* Biểu đồ kép */}
@@ -1488,6 +1491,22 @@ function CapillaryExchangeSection() {
 
         <CapillaryExchangeCanvas isPlaying={isPlaying} showLabels={showLabels} filter={filter} />
 
+        {/* Đặc điểm cấu tạo & Diện tích trao đổi của mao mạch */}
+        <div className="mt-4 grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div className="p-3 rounded-xl bg-violet-50 border border-violet-100 text-violet-900">
+            <div className="font-bold mb-0.5">Kích thước mao mạch</div>
+            <div>Đường kính <strong>5 – 10 µm</strong> (tài liệu ảnh: 5 – 10 m), dài <strong>0,4 – 0,2 mm</strong>.</div>
+          </div>
+          <div className="p-3 rounded-xl bg-sky-50 border border-sky-100 text-sky-900">
+            <div className="font-bold mb-0.5">Cấu tạo thành mạch</div>
+            <div>Thành gồm <strong>1 lớp tế bào biểu mô dẹt</strong>, có các lỗ nhỏ cho phép chất đi qua.</div>
+          </div>
+          <div className="p-3 rounded-xl bg-amber-50 border border-amber-100 text-amber-900">
+            <div className="font-bold mb-0.5">Số lượng & Diện tích trao đổi</div>
+            <div>Số lượng lớn, tạo diện tích trao đổi chất giữa máu và tế bào lớn (<strong>500 – 700 m²</strong>).</div>
+          </div>
+        </div>
+
         {/* Chú giải hạt phân tử */}
         <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           <div className="p-3 rounded-xl bg-rose-50 border border-rose-100 flex items-center gap-3">
@@ -1552,27 +1571,27 @@ function SummarySection() {
             <tbody className="divide-y divide-slate-100 text-slate-700 text-xs sm:text-sm">
               <tr className="hover:bg-slate-50/70">
                 <td className="px-5 py-3.5 font-semibold text-slate-900">Cấu tạo thành mạch</td>
-                <td className="px-5 py-3.5">3 lớp (cơ trơn và sợi đàn hồi rất dày)</td>
-                <td className="px-5 py-3.5">3 lớp (cơ trơn mỏng hơn động mạch)</td>
-                <td className="px-5 py-3.5">Chỉ có 1 lớp tế bào biểu mô dẹt có khe hở</td>
+                <td className="px-5 py-3.5">3 lớp (biểu mô, cơ trơn, mô liên kết; cơ trơn &amp; sợi đàn hồi dày)</td>
+                <td className="px-5 py-3.5">3 lớp (biểu mô, cơ trơn, mô liên kết; cơ trơn mỏng hơn ĐM)</td>
+                <td className="px-5 py-3.5">1 lớp tế bào biểu mô dẹt có các lỗ nhỏ</td>
               </tr>
               <tr className="hover:bg-slate-50/70">
                 <td className="px-5 py-3.5 font-semibold text-slate-900">Đường kính lòng mạch</td>
                 <td className="px-5 py-3.5">Hẹp hơn tĩnh mạch cùng cỡ</td>
                 <td className="px-5 py-3.5">Rộng nhất</td>
-                <td className="px-5 py-3.5">Rất nhỏ (hồng cầu đi thành hàng một)</td>
+                <td className="px-5 py-3.5">Đường kính 5–10 µm, dài 0,4–0,2 mm</td>
               </tr>
               <tr className="hover:bg-slate-50/70">
                 <td className="px-5 py-3.5 font-semibold text-slate-900">Van mạch máu</td>
                 <td className="px-5 py-3.5">Không có (trừ van tổ chim ở gốc ĐM)</td>
-                <td className="px-5 py-3.5">Có van tĩnh mạch giúp máu chảy 1 chiều</td>
+                <td className="px-5 py-3.5">Tĩnh mạch lớn ở chân có van cho máu đi 1 chiều về tim</td>
                 <td className="px-5 py-3.5">Không có</td>
               </tr>
               <tr className="hover:bg-slate-50/70">
                 <td className="px-5 py-3.5 font-semibold text-slate-900">Chiều máu chảy</td>
                 <td className="px-5 py-3.5">Từ tim → Các cơ quan</td>
                 <td className="px-5 py-3.5">Từ các cơ quan → Về tim</td>
-                <td className="px-5 py-3.5">Từ tiểu động mạch → Tiểu tĩnh mạch</td>
+                <td className="px-5 py-3.5">Nối ĐM nhỏ nhất với TM nhỏ nhất</td>
               </tr>
               <tr className="hover:bg-slate-50/70">
                 <td className="px-5 py-3.5 font-semibold text-slate-900">Huyết áp</td>
@@ -1619,7 +1638,7 @@ function SummarySection() {
           </div>
           <h3 className="font-bold text-slate-800 mb-1.5">Trao đổi chất tại Mao mạch</h3>
           <p className="text-xs text-slate-600 leading-relaxed">
-            Nhờ thành mỏng chỉ gồm 1 lớp tế bào biểu mô dẹt có khe hở, O₂ và chất dinh dưỡng khuếch tán qua dịch mô vào tế bào, còn CO₂ và chất thải đi ngược lại vào máu.
+            Nhờ số lượng lớn tạo diện tích trao đổi chất <strong>500 – 700 m²</strong> và thành mỏng chỉ gồm 1 lớp tế bào biểu mô dẹt có lỗ nhỏ, chất dinh dưỡng và O₂ đi từ máu qua dịch mô vào tế bào, còn sản phẩm bài tiết đi ngược lại vào máu.
           </p>
         </div>
       </div>
